@@ -1,0 +1,123 @@
+<div class="py-10 bg-[#f4f4f5]">
+  <div class="container-rtl">
+    
+    <div class="flex items-center justify-between mb-8 pb-6 border-b border-[#ececee]">
+      <div>
+        <h1 class="text-3xl font-extrabold text-[#09090b] tracking-tight">إدارة منتجات متجر ميرال 📦</h1>
+        <p class="text-xs text-[#71717a] mt-1">إضافة منتجات جديدة أو تعديل المخزون والأسعار فورياً</p>
+      </div>
+      <a href="/admin" class="btn-neutral text-xs py-2.5 px-4">&rarr; العودة للوحة التحكم</a>
+    </div>
+
+    <!-- Admin Nav Tabs -->
+    <div class="flex items-center gap-2 mb-8 overflow-x-auto pb-2">
+      <a href="/admin" class="btn-neutral text-xs py-2 px-4 whitespace-nowrap">نظرة عامة</a>
+      <a href="/admin/products" class="btn-neutral text-xs py-2 px-4 whitespace-nowrap bg-[#09090b] text-white border-[#09090b]">المنتجات</a>
+      <a href="/admin/orders" class="btn-neutral text-xs py-2 px-4 whitespace-nowrap">الطلبات</a>
+      <a href="/admin/customers" class="btn-neutral text-xs py-2 px-4 whitespace-nowrap">العملاء</a>
+      <a href="/admin/settings" class="btn-neutral text-xs py-2 px-4 whitespace-nowrap">إعدادات سلة ⚙️</a>
+    </div>
+
+    <!-- Add New Product Form Card -->
+    <div class="card-awesomic p-6 bg-white mb-8" x-data="{ openAdd: false }">
+      <div class="flex items-center justify-between cursor-pointer" @click="openAdd = !openAdd">
+        <h3 class="font-bold text-[#09090b] text-base">➕ إضافة منتج جديد إلى المعرض</h3>
+        <button type="button" class="btn-neutral text-xs py-1 px-3" x-text="openAdd ? 'إغلاق' : 'افتح النموذج'"></button>
+      </div>
+
+      <div x-show="openAdd" x-transition x-cloak class="pt-6 mt-4 border-t border-[#ececee]">
+        <form action="/admin/products/add" method="POST" class="space-y-4 text-xs">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block font-bold mb-1 text-[#18181b]">اسم المنتج *</label>
+              <input type="text" name="name" required class="input-awesomic py-2.5" placeholder="سلسلة الزمرد...">
+            </div>
+            <div>
+              <label class="block font-bold mb-1 text-[#18181b]">القسم *</label>
+              <select name="category_id" required class="input-awesomic py-2.5 bg-white">
+                <% categories.forEach(function(cat) { %>
+                  <option value="<%= cat.id %>"><%= cat.name %></option>
+                <% }); %>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block font-bold mb-1 text-[#18181b]">السعر الأساسي (ر.س) *</label>
+              <input type="number" step="0.01" name="price" required class="input-awesomic py-2.5" placeholder="250">
+            </div>
+            <div>
+              <label class="block font-bold mb-1 text-[#18181b]">سعر التخفيض (اختياري)</label>
+              <input type="number" step="0.01" name="sale_price" class="input-awesomic py-2.5" placeholder="199">
+            </div>
+            <div>
+              <label class="block font-bold mb-1 text-[#18181b]">الكمية بالمخزون *</label>
+              <input type="number" name="stock" required class="input-awesomic py-2.5" placeholder="10">
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-bold mb-1 text-[#18181b]">رابط الصورة الرئيسية *</label>
+            <input type="url" name="thumbnail_url" required class="input-awesomic py-2.5" placeholder="https://images.unsplash.com/...">
+          </div>
+
+          <div>
+            <label class="block font-bold mb-1 text-[#18181b]">وصف المنتج *</label>
+            <textarea name="description" rows="3" required class="input-awesomic py-2.5" placeholder="اكتب تفاصيل القماش والخامات بالمنتج..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary text-xs py-3 px-6 font-bold rounded-[14px]">
+            حفظ وإضافة المنتج &larr;
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Products Table -->
+    <div class="card-awesomic p-6 bg-white">
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-right">
+          <thead>
+            <tr class="border-b border-[#ececee] text-[#71717a] font-bold">
+              <th class="pb-3 px-2">المنتج</th>
+              <th class="pb-3 px-2">القسم</th>
+              <th class="pb-3 px-2">السعر</th>
+              <th class="pb-3 px-2">المخزون</th>
+              <th class="pb-3 px-2">التقييم</th>
+              <th class="pb-3 px-2">إجراءات</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#f4f4f5]">
+            <% products.forEach(function(prod) { %>
+              <tr class="hover:bg-[#fafafa]">
+                <td class="py-3 px-2 flex items-center gap-3">
+                  <img src="<%= prod.thumbnail_url %>" class="w-10 h-10 rounded-[10px] object-cover bg-[#f4f4f5]">
+                  <div>
+                    <a href="/shop/<%= prod.id %>" class="font-bold text-[#09090b] hover:underline block"><%= prod.name %></a>
+                    <span class="text-[10px] text-[#71717a]">SKU #<%= prod.salla_id %></span>
+                  </div>
+                </td>
+                <td class="py-3 px-2 text-[#52525b]"><%= prod.category ? prod.category.name : '' %></td>
+                <td class="py-3 px-2 font-bold text-[#09090b]"><%= prod.sale_price || prod.price %> ر.س</td>
+                <td class="py-3 px-2">
+                  <span class="px-2 py-0.5 rounded-full font-bold text-[10px] <%= prod.stock > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800' %>">
+                    <%= prod.stock > 0 ? prod.stock + ' قطعة' : 'نفد' %>
+                  </span>
+                </td>
+                <td class="py-3 px-2 text-[#ff5a00] font-bold">★ <%= prod.reviews_avg_rating %></td>
+                <td class="py-3 px-2">
+                  <form action="/admin/products/delete" method="POST" onsubmit="return confirm('هل تريد حذف هذا المنتج؟');">
+                    <input type="hidden" name="id" value="<%= prod.id %>">
+                    <button type="submit" class="text-xs text-red-600 font-bold hover:underline">حذف</button>
+                  </form>
+                </td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>

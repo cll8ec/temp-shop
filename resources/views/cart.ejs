@@ -1,0 +1,94 @@
+<div class="py-12 bg-[#f4f4f5]">
+  <div class="container-rtl">
+    
+    <div class="mb-8">
+      <h1 class="text-3xl font-extrabold text-[#09090b] tracking-tight mb-2">سلة التسوق</h1>
+      <p class="text-[#71717a] text-xs sm:text-sm">راجع المنتجات المضافة والكميات قبل الانتقال للدفع</p>
+    </div>
+
+    <% if (!cart || !cart.items || cart.items.length === 0) { %>
+      <div class="card-awesomic p-12 text-center max-w-lg mx-auto my-8">
+        <div class="text-6xl mb-4">🛒</div>
+        <h3 class="text-lg font-bold text-[#09090b] mb-2">سلة التسوق فارغة</h3>
+        <p class="text-[#71717a] text-xs sm:text-sm mb-6">لم تقم بإضافة أي منتجات للسلة بعد</p>
+        <a href="/shop" class="btn-primary text-xs px-6 py-3">تصفح المنتجات والتسوق</a>
+      </div>
+    <% } else { %>
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Cart Items List -->
+        <div class="lg:col-span-8 space-y-4">
+          <% cart.items.forEach(function(item) { %>
+            <div class="card-awesomic p-4 sm:p-5 flex items-center gap-4 bg-white">
+              <img src="<%= item.thumbnail_url %>" alt="<%= item.product_name %>" class="w-20 h-20 sm:w-24 sm:h-24 object-cover rounded-[18px] bg-[#f4f4f5] border border-[#ececee] shrink-0">
+
+              <div class="flex-grow min-w-0">
+                <a href="/shop/<%= item.product_id %>" class="font-bold text-[#09090b] hover:underline text-sm sm:text-base line-clamp-1 block mb-1">
+                  <%= item.product_name %>
+                </a>
+                <span class="text-xs font-bold text-[#09090b] block mb-3">
+                  <%= item.price %> <span class="currency-sar">ر.س</span>
+                </span>
+
+                <div class="flex items-center justify-between">
+                  <!-- Quantity controls -->
+                  <form action="/cart/update" method="POST" class="flex items-center gap-2">
+                    <input type="hidden" name="product_id" value="<%= item.product_id %>">
+                    <div class="flex items-center border border-[#ececee] rounded-[10px] bg-[#fafafa]">
+                      <button type="submit" name="quantity" value="<%= item.quantity - 1 %>" class="w-7 h-7 flex items-center justify-center text-xs font-bold text-[#09090b] hover:bg-[#f4f4f5]">-</button>
+                      <span class="px-3 text-xs font-bold text-[#09090b]"><%= item.quantity %></span>
+                      <button type="submit" name="quantity" value="<%= item.quantity + 1 %>" class="w-7 h-7 flex items-center justify-center text-xs font-bold text-[#09090b] hover:bg-[#f4f4f5]">+</button>
+                    </div>
+                  </form>
+
+                  <form action="/cart/remove" method="POST">
+                    <input type="hidden" name="product_id" value="<%= item.product_id %>">
+                    <button type="submit" class="text-xs font-medium text-red-600 hover:underline">حذف</button>
+                  </form>
+                </div>
+              </div>
+
+              <div class="text-left font-extrabold text-[#09090b] text-sm sm:text-base shrink-0">
+                <%= item.price * item.quantity %> <span class="currency-sar">ر.س</span>
+              </div>
+            </div>
+          <% }); %>
+        </div>
+
+        <!-- Order Summary Card -->
+        <div class="lg:col-span-4 card-awesomic p-6 bg-white space-y-4">
+          <h3 class="font-bold text-[#09090b] text-lg border-b border-[#ececee] pb-3">ملخص الحساب</h3>
+
+          <div class="space-y-2.5 text-xs">
+            <div class="flex justify-between text-[#71717a]">
+              <span>المجموع الفرعي:</span>
+              <span class="font-bold text-[#09090b]"><%= cart.subtotal %> <span class="currency-sar">ر.س</span></span>
+            </div>
+
+            <div class="flex justify-between text-[#71717a]">
+              <span>رسوم الشحن والتوصيل:</span>
+              <span class="font-bold text-[#09090b]">
+                <%= cart.shipping_fee > 0 ? cart.shipping_fee + ' ر.س' : 'مكافأة شحن مجاني 🎁' %>
+              </span>
+            </div>
+
+            <div class="pt-3 border-t border-[#ececee] flex justify-between text-sm sm:text-base font-extrabold text-[#09090b]">
+              <span>المبلغ الإجمالي:</span>
+              <span><%= cart.total %> <span class="currency-sar">ر.س</span></span>
+            </div>
+          </div>
+
+          <a href="/checkout" class="btn-primary w-full py-3.5 text-xs sm:text-sm font-bold text-center block rounded-[14px]">
+            متابعة الشراء وإنهاء الطلب &larr;
+          </a>
+
+          <div class="p-3 bg-[#fafafa] rounded-[14px] border border-[#ececee] text-[11px] text-[#71717a] text-center">
+            🔒 الدفع ومعالجة الطلبات تتم بالكامل بصورة مشفرة عبر منصة سلة الرسمية.
+          </div>
+        </div>
+
+      </div>
+    <% } %>
+
+  </div>
+</div>

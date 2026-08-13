@@ -1,0 +1,121 @@
+<div class="py-10 bg-[#f4f4f5]">
+  <div class="container-rtl">
+    
+    <!-- Admin Header Bar -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-6 border-b border-[#ececee]">
+      <div>
+        <div class="flex items-center gap-2 mb-1">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="text-xs font-bold text-[#71717a] uppercase tracking-wider">لوحة تحكم إدارة ميرال</span>
+        </div>
+        <h1 class="text-3xl font-extrabold text-[#09090b] tracking-tight">إحصائيات وحالة ربط سلة Salla</h1>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="/admin/products" class="btn-neutral text-xs font-bold py-2.5 px-4">إدارة المنتجات 📦</a>
+        <a href="/admin/orders" class="btn-primary text-xs font-bold py-2.5 px-4">الطلبات الواردة 🚚</a>
+      </div>
+    </div>
+
+    <!-- Admin Nav Tabs -->
+    <div class="flex items-center gap-2 mb-8 overflow-x-auto pb-2">
+      <a href="/admin" class="btn-neutral text-xs py-2 px-4 whitespace-nowrap bg-[#09090b] text-white border-[#09090b]">نظرة عامة</a>
+      <a href="/admin/products" class="btn-neutral text-xs py-2 px-4 whitespace-nowrap">المنتجات (<%= productsCount %>)</a>
+      <a href="/admin/orders" class="btn-neutral text-xs py-2 px-4 whitespace-nowrap">الطلبات (<%= ordersCount %>)</a>
+      <a href="/admin/customers" class="btn-neutral text-xs py-2 px-4 whitespace-nowrap">العملاء (<%= usersCount %>)</a>
+      <a href="/admin/settings" class="btn-neutral text-xs py-2 px-4 whitespace-nowrap">إعدادات سلة والربط ⚙️</a>
+    </div>
+
+    <!-- Stats Cards Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+      
+      <div class="card-awesomic p-5 bg-white">
+        <div class="flex items-center justify-between text-[#71717a] text-xs mb-2">
+          <span>إجمالي المبيعات المحققة</span>
+          <span class="text-lg">💰</span>
+        </div>
+        <div class="text-2xl sm:text-3xl font-extrabold text-[#09090b]">
+          <%= totalRevenue %> <span class="currency-sar text-sm">ر.س</span>
+        </div>
+        <span class="text-[11px] text-emerald-600 font-bold block mt-2">↑ محسوبة تلقائياً من الطلبات</span>
+      </div>
+
+      <div class="card-awesomic p-5 bg-white">
+        <div class="flex items-center justify-between text-[#71717a] text-xs mb-2">
+          <span>عدد الطلبات الكلي</span>
+          <span class="text-lg">📦</span>
+        </div>
+        <div class="text-2xl sm:text-3xl font-extrabold text-[#09090b]">
+          <%= ordersCount %>
+        </div>
+        <span class="text-[11px] text-[#71717a] block mt-2">طلب معالج في قاعدة البيانات</span>
+      </div>
+
+      <div class="card-awesomic p-5 bg-white">
+        <div class="flex items-center justify-between text-[#71717a] text-[#71717a] text-xs mb-2">
+          <span>إجمالي المنتجات بالمخزون</span>
+          <span class="text-lg">💎</span>
+        </div>
+        <div class="text-2xl sm:text-3xl font-extrabold text-[#09090b]">
+          <%= productsCount %>
+        </div>
+        <span class="text-[11px] text-[#71717a] block mt-2">منتج متاح للتسوق والطلب</span>
+      </div>
+
+      <div class="card-awesomic p-5 bg-white">
+        <div class="flex items-center justify-between text-[#71717a] text-xs mb-2">
+          <span>حالة اتصال Salla Webhook</span>
+          <span class="text-lg">⚡</span>
+        </div>
+        <div class="text-lg font-bold text-emerald-600 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          <span>متصل ويعمل</span>
+        </div>
+        <span class="text-[11px] text-[#71717a] block mt-2">تحديث المخزون ومزامن كلي</span>
+      </div>
+
+    </div>
+
+    <!-- Recent Orders Table -->
+    <div class="card-awesomic p-6 bg-white space-y-4">
+      <div class="flex items-center justify-between border-b border-[#ececee] pb-4">
+        <h3 class="font-extrabold text-[#09090b] text-base">أحدث الطلبات الواردة</h3>
+        <a href="/admin/orders" class="btn-neutral text-xs px-3 py-1.5">عرض الكل &larr;</a>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-right">
+          <thead>
+            <tr class="border-b border-[#ececee] text-[#71717a] font-bold">
+              <th class="pb-3 px-2">رقم الطلب</th>
+              <th class="pb-3 px-2">العميل</th>
+              <th class="pb-3 px-2">المدينة</th>
+              <th class="pb-3 px-2">المبلغ</th>
+              <th class="pb-3 px-2">الحالة</th>
+              <th class="pb-3 px-2">التاريخ</th>
+              <th class="pb-3 px-2">إجراءات</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#f4f4f5]">
+            <% recentOrders.forEach(function(ord) { %>
+              <tr class="hover:bg-[#fafafa]">
+                <td class="py-3 px-2 font-bold text-[#09090b]">#<%= ord.number %></td>
+                <td class="py-3 px-2 font-bold text-[#09090b]"><%= ord.shipping_name %></td>
+                <td class="py-3 px-2 text-[#52525b]"><%= ord.shipping_city %></td>
+                <td class="py-3 px-2 font-bold text-[#09090b]"><%= ord.total %> ر.س</td>
+                <td class="py-3 px-2">
+                  <span class="badge-ember text-[10px]"><%= ord.status ? ord.status.label : 'جاري التجهيز' %></span>
+                </td>
+                <td class="py-3 px-2 text-[#71717a]"><%= new Date(ord.created_at).toLocaleDateString('ar-SA') %></td>
+                <td class="py-3 px-2">
+                  <a href="/orders/<%= ord.id %>" class="btn-neutral text-[11px] py-1 px-2.5">التفاصيل</a>
+                </td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>

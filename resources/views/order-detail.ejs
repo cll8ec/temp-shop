@@ -1,0 +1,93 @@
+<div class="py-12 bg-[#f4f4f5]">
+  <div class="container-rtl max-w-4xl">
+    
+    <!-- Success Banner if New Order -->
+    <% if (isNewOrder) { %>
+      <div class="mb-8 p-6 bg-emerald-50 border border-emerald-200 rounded-[24px] text-emerald-950 text-center shadow-sm">
+        <div class="w-12 h-12 bg-emerald-600 text-white rounded-full flex items-center justify-center text-2xl mx-auto mb-3 font-bold">✓</div>
+        <h2 class="text-2xl font-extrabold mb-1">تم إنشاء طلبك بنجاح وسيطابق مع سلة!</h2>
+        <p class="text-xs text-emerald-800">تم إرسال تفاصيل الشحن والتحقق من الطلب لخدمة العملاء. شكراً لثقتكم بمتجر ميرال.</p>
+      </div>
+    <% } %>
+
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <h1 class="text-3xl font-extrabold text-[#09090b] tracking-tight mb-1">تفاصيل الطلب #<%= order.number %></h1>
+        <p class="text-[#71717a] text-xs">رقم معرف سلة: <span class="font-mono font-bold text-[#09090b]"><%= order.salla_order_id %></span></p>
+      </div>
+      <a href="/orders" class="btn-neutral text-xs px-4 py-2">&rarr; العودة لطلباتي</a>
+    </div>
+
+    <div class="grid md:grid-cols-12 gap-8 items-start">
+      
+      <!-- Items List -->
+      <div class="md:col-span-8 card-awesomic p-6 bg-white space-y-4">
+        <h3 class="font-bold text-[#09090b] text-base border-b border-[#ececee] pb-3">المنتجات المشتراة</h3>
+
+        <div class="space-y-3">
+          <% order.items.forEach(function(item) { %>
+            <div class="flex items-center gap-4 py-3 border-b border-[#f4f4f5] last:border-0">
+              <img src="<%= item.thumbnail_url || 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=400&q=80' %>" class="w-16 h-16 rounded-[14px] object-cover bg-[#f4f4f5]">
+              <div class="flex-grow min-w-0">
+                <p class="font-bold text-[#09090b] text-sm truncate"><%= item.product_name %></p>
+                <span class="text-xs text-[#71717a]">الكمية: <%= item.quantity %> • بسعر <%= item.price %> ر.س</span>
+              </div>
+              <span class="font-extrabold text-[#09090b] text-sm"><%= item.price * item.quantity %> ر.س</span>
+            </div>
+          <% }); %>
+        </div>
+
+        <div class="pt-4 border-t border-[#ececee] space-y-2 text-xs">
+          <div class="flex justify-between text-[#71717a]">
+            <span>المجموع الفرعي:</span>
+            <span class="font-bold text-[#09090b]"><%= order.subtotal %> ر.س</span>
+          </div>
+          <div class="flex justify-between text-[#71717a]">
+            <span>رسوم الشحن:</span>
+            <span class="font-bold text-[#09090b]"><%= order.shipping_fee %> ر.س</span>
+          </div>
+          <div class="pt-2 border-t border-[#ececee] flex justify-between text-base font-extrabold text-[#09090b]">
+            <span>المبلغ المدفوع كلياً:</span>
+            <span class="text-[#ff5a00]"><%= order.total %> ر.س</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shipping Info Card -->
+      <div class="md:col-span-4 card-awesomic p-6 bg-white space-y-4 text-xs">
+        <h3 class="font-bold text-[#09090b] text-base border-b border-[#ececee] pb-3">عنوان الشحن والتوصيل</h3>
+
+        <div class="space-y-3 text-[#52525b]">
+          <div>
+            <span class="text-[#71717a] block text-[11px]">اسم المستلم</span>
+            <span class="font-bold text-[#09090b] text-sm"><%= order.shipping_name %></span>
+          </div>
+
+          <div>
+            <span class="text-[#71717a] block text-[11px]">رقم التواصل</span>
+            <span class="font-bold text-[#09090b] font-mono dir-ltr text-right"><%= order.shipping_phone %></span>
+          </div>
+
+          <div>
+            <span class="text-[#71717a] block text-[11px]">المدينة والعنوان</span>
+            <span class="font-bold text-[#09090b]"><%= order.shipping_city %> — <%= order.shipping_address %></span>
+          </div>
+
+          <div>
+            <span class="text-[#71717a] block text-[11px]">طريقة الدفع</span>
+            <span class="font-bold text-[#09090b]"><%= order.payment_method %></span>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-[#ececee]">
+          <div class="p-3 bg-[#fafafa] rounded-[14px] border border-[#ececee] text-[11px] text-[#71717a] space-y-1">
+            <p class="font-bold text-[#09090b]">حالة الشحنة الحالية:</p>
+            <p class="text-emerald-700 font-bold">🚚 <%= order.status ? order.status.label : 'جاري التجهيز والشحن' %></p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>

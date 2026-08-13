@@ -1,0 +1,206 @@
+<div class="py-12 bg-[#f4f4f5]" x-data="checkoutPage()">
+  <div class="container-rtl max-w-5xl">
+    
+    <div class="mb-8 text-right">
+      <h1 class="text-3xl font-extrabold text-[#09090b] tracking-tight mb-1">إتمام الطلب والدفع (سلة)</h1>
+      <p class="text-[#71717a] text-xs sm:text-sm">أدخل بيانات التوصيل وقم بتأكيد البريد الإلكتروني لمتابعة الدفع عبر سلة</p>
+    </div>
+
+    <!-- Step Progress Bar -->
+    <div class="card-awesomic p-4 mb-8 bg-white flex items-center justify-around text-xs font-bold">
+      <div class="flex items-center gap-2" :class="step >= 1 ? 'text-[#09090b]' : 'text-[#a1a1aa]'">
+        <span class="w-6 h-6 rounded-full flex items-center justify-center text-white text-xs" :class="step >= 1 ? 'bg-[#09090b]' : 'bg-[#d4d4d8]'">1</span>
+        <span>بيانات التوصيل</span>
+      </div>
+      <span class="text-[#d4d4d8]">&larr;</span>
+      <div class="flex items-center gap-2" :class="step >= 2 ? 'text-[#09090b]' : 'text-[#a1a1aa]'">
+        <span class="w-6 h-6 rounded-full flex items-center justify-center text-white text-xs" :class="step >= 2 ? 'bg-[#09090b]' : 'bg-[#d4d4d8]'">2</span>
+        <span>التحقق OTP</span>
+      </div>
+      <span class="text-[#d4d4d8]">&larr;</span>
+      <div class="flex items-center gap-2" :class="step >= 3 ? 'text-[#09090b]' : 'text-[#a1a1aa]'">
+        <span class="w-6 h-6 rounded-full flex items-center justify-center text-white text-xs" :class="step >= 3 ? 'bg-[#ff5a00]' : 'bg-[#d4d4d8]'">3</span>
+        <span>دفع سلة Salla</span>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Main Form Section -->
+      <div class="lg:col-span-7 card-awesomic p-6 sm:p-8 bg-white space-y-6">
+        
+        <!-- STEP 1: Shipping Form -->
+        <div x-show="step === 1" x-transition>
+          <h3 class="text-base font-bold text-[#09090b] mb-4 pb-3 border-b border-[#ececee]">بيانات العنونة والتوصيل</h3>
+
+          <form @submit.prevent="proceedToVerification()" class="space-y-4 text-xs sm:text-sm">
+            <div>
+              <label class="block font-bold text-[#18181b] mb-1">الاسم الكامل *</label>
+              <input type="text" x-model="shipping.name" required class="input-awesomic text-xs py-3" placeholder="عبدالله العتيبي">
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block font-bold text-[#18181b] mb-1">البريد الإلكتروني للتحقق *</label>
+                <input type="email" x-model="shipping.email" required class="input-awesomic text-xs py-3" placeholder="name@domain.com">
+              </div>
+
+              <div>
+                <label class="block font-bold text-[#18181b] mb-1">رقم الجوال *</label>
+                <input type="tel" x-model="shipping.phone" required class="input-awesomic text-xs py-3 dir-ltr text-right" placeholder="0551234567">
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block font-bold text-[#18181b] mb-1">المدينة *</label>
+                <input type="text" x-model="shipping.city" required class="input-awesomic text-xs py-3" placeholder="الرياض">
+              </div>
+
+              <div>
+                <label class="block font-bold text-[#18181b] mb-1">طريقة الدفع المرجحة *</label>
+                <select x-model="shipping.paymentMethod" class="input-awesomic text-xs py-3 bg-white">
+                  <option value="بطاقة مدى / ابل باي">بطاقة مدى / Apple Pay (Salla Pay)</option>
+                  <option value="بطاقة ائتمانية">بطاقة ائتمانية (Visa / MasterCard)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-bold text-[#18181b] mb-1">عنوان التوصيل المباشر *</label>
+              <textarea x-model="shipping.address" required rows="2" class="input-awesomic text-xs py-3" placeholder="اسم الحي، الشارع، رقم المنزل..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary w-full py-3.5 text-xs font-bold rounded-[14px] mt-4">
+              متابعة وإرسال رمز التحقق (OTP) &larr;
+            </button>
+          </form>
+        </div>
+
+        <!-- STEP 2: OTP Verification -->
+        <div x-show="step === 2" x-transition x-cloak class="space-y-6">
+          <div class="p-4 bg-emerald-50 border border-emerald-200 rounded-[18px] text-emerald-900 text-xs">
+            <span class="font-bold block mb-1">✉️ تم إرسال رمز التحقق إلى:</span>
+            <span class="font-mono font-bold text-sm text-emerald-950" x-text="shipping.email"></span>
+          </div>
+
+          <%- include('partials/otp-component') %>
+        </div>
+
+        <!-- STEP 3: Redirect to Salla Payment -->
+        <div x-show="step === 3" x-transition x-cloak class="text-center py-8 space-y-4">
+          <div class="w-16 h-16 rounded-full bg-emerald-100 border border-emerald-200 text-emerald-700 flex items-center justify-center text-3xl mx-auto font-bold animate-bounce">
+            ✓
+          </div>
+          <h3 class="text-xl font-extrabold text-[#09090b]">تم التحقق من الكود بنجاح!</h3>
+          <p class="text-xs text-[#71717a] max-w-sm mx-auto leading-relaxed">
+            جاري الآن تحويلك إلى بوابة دفع سلة الرسمية لإتمام العملية وتأكيد الشحن...
+          </p>
+
+          <div class="pt-4">
+            <button type="button" @click="createSallaOrderAndRedirect()" :disabled="submittingOrder" class="btn-primary px-8 py-3.5 text-xs font-bold rounded-[14px]">
+              <span x-show="!submittingOrder">انتقال فورياً لبوابة دفع سلة Salla &larr;</span>
+              <span x-show="submittingOrder">جاري إنشاء الطلب بالسيستم...</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Order Summary Column -->
+      <div class="lg:col-span-5 card-awesomic p-6 bg-white space-y-4">
+        <h3 class="font-bold text-[#09090b] text-base border-b border-[#ececee] pb-3">ملخص عناصر الطلب</h3>
+
+        <div class="space-y-3 max-h-72 overflow-y-auto pl-1">
+          <% cart.items.forEach(function(item) { %>
+            <div class="flex items-center gap-3 text-xs border-b border-[#f4f4f5] pb-2.5">
+              <img src="<%= item.thumbnail_url %>" alt="" class="w-12 h-12 rounded-[12px] object-cover bg-[#f4f4f5]">
+              <div class="flex-grow min-w-0">
+                <p class="font-bold text-[#09090b] truncate"><%= item.product_name %></p>
+                <span class="text-[#71717a] text-[11px]">الكمية: <%= item.quantity %></span>
+              </div>
+              <span class="font-bold text-[#09090b]"><%= item.price * item.quantity %> ر.س</span>
+            </div>
+          <% }); %>
+        </div>
+
+        <div class="space-y-2 text-xs pt-2">
+          <div class="flex justify-between text-[#71717a]">
+            <span>المجموع الفرعي:</span>
+            <span class="font-bold text-[#09090b]"><%= cart.subtotal %> ر.س</span>
+          </div>
+
+          <div class="flex justify-between text-[#71717a]">
+            <span>رسوم الشحن والتوصيل:</span>
+            <span class="font-bold text-[#09090b]"><%= cart.shipping_fee %> ر.س</span>
+          </div>
+
+          <div class="pt-3 border-t border-[#ececee] flex justify-between text-base font-extrabold text-[#09090b]">
+            <span>المبلغ الإجمالي المطلوب:</span>
+            <span class="text-[#ff5a00]"><%= cart.total %> ر.س</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function checkoutPage() {
+    return {
+      step: 1,
+      submittingOrder: false,
+      shipping: {
+        name: '<%= currentUser ? currentUser.name : "" %>',
+        email: '<%= currentUser ? currentUser.email : "" %>',
+        phone: '<%= currentUser ? (currentUser.phone || "") : "" %>',
+        city: 'الرياض',
+        address: 'طريق الملك فهد، حي الصحافة',
+        paymentMethod: 'بطاقة مدى / ابل باي'
+      },
+
+      proceedToVerification() {
+        if (!this.shipping.name || !this.shipping.email || !this.shipping.phone) return;
+        this.step = 2;
+        // Dispatch start OTP event
+        const simulatedCode = Math.floor(100000 + Math.random() * 900000).toString();
+        window.dispatchEvent(new CustomEvent('start-otp', {
+          detail: { sentCode: simulatedCode }
+        }));
+      },
+
+      init() {
+        window.addEventListener('verify-otp-submitted', (e) => {
+          this.step = 3;
+          setTimeout(() => {
+            this.createSallaOrderAndRedirect();
+          }, 1200);
+        });
+
+        window.addEventListener('change-email', () => {
+          this.step = 1;
+        });
+      },
+
+      async createSallaOrderAndRedirect() {
+        this.submittingOrder = true;
+        try {
+          const res = await fetch('/api/checkout/process', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ shipping: this.shipping })
+          });
+          const data = await res.json();
+          if (data.success && data.order) {
+            window.location.href = `/orders/${data.order.id}?new_order=true`;
+          }
+        } catch (err) {
+          console.error(err);
+          this.submittingOrder = false;
+        }
+      }
+    };
+  }
+</script>

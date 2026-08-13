@@ -1,0 +1,82 @@
+<div class="py-12 bg-[#f4f4f5]">
+  <div class="container-rtl max-w-3xl">
+    
+    <div class="card-awesomic p-8 sm:p-12 bg-white text-center shadow-xl relative overflow-hidden">
+      <div class="w-20 h-20 bg-emerald-50 border border-emerald-200 text-emerald-600 rounded-full flex items-center justify-center text-4xl mx-auto mb-6">
+        🎉
+      </div>
+
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold mb-3">
+        <span>تأكيد الطلب ناجح</span>
+      </div>
+
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-[#09090b] tracking-tight mb-2">شكراً لثقتك بمتجر ميرال!</h1>
+      <p class="text-xs sm:text-sm text-[#71717a] max-w-md mx-auto mb-8">
+        تم استلام طلبك بنجاح وجاري تجهيز الهدايا والحلي بتغليف أنيق. تم إرسال رسالة نصية وفاتورة إلكترونية إلى جوالك المسجل.
+      </p>
+
+      <% if (typeof order !== 'undefined' && order) { %>
+        <!-- Order Overview Card -->
+        <div class="p-6 bg-[#f4f4f5] rounded-[24px] border border-[#ececee] text-right mb-8">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-[#ececee] pb-4 mb-4 gap-2">
+            <div>
+              <span class="text-xs text-[#71717a] block">رقم الطلب في سلا:</span>
+              <span class="font-extrabold text-[#09090b] text-lg">#<%= order.number %></span>
+            </div>
+            <div>
+              <span class="text-xs text-[#71717a] block">رقم البوليصة والتتبع:</span>
+              <span class="font-mono text-xs font-bold text-[#ff5a00]"><%= order.tracking_id || 'TRK-' + order.number + '-SA' %></span>
+            </div>
+            <div>
+              <span class="text-xs text-[#71717a] block">إجمالي الفاتورة:</span>
+              <span class="font-bold text-[#09090b] text-base"><%= order.total %> ر.س</span>
+            </div>
+          </div>
+
+          <!-- Items list -->
+          <div class="space-y-3">
+            <h4 class="text-xs font-bold text-[#71717a]">محتويات الطلب:</h4>
+            <% order.items.forEach(function(item) { %>
+              <div class="flex items-center justify-between text-xs bg-white p-3 rounded-[14px] border border-[#ececee]">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-[10px] bg-[#f4f4f5] overflow-hidden flex items-center justify-center font-bold text-sm">
+                    🎁
+                  </div>
+                  <div>
+                    <span class="font-bold text-[#09090b] block"><%= item.name %></span>
+                    <span class="text-[#71717a] text-[11px]">الكمية: <%= item.quantity %></span>
+                  </div>
+                </div>
+                <span class="font-bold text-[#09090b]"><%= item.price * item.quantity %> ر.س</span>
+              </div>
+            <% }); %>
+          </div>
+        </div>
+      <% } %>
+
+      <!-- Shipping timeline teaser -->
+      <div class="p-4 bg-orange-50 border border-orange-100 rounded-[20px] text-right text-xs text-orange-900 mb-8 flex items-center gap-3">
+        <span class="text-2xl">🚚</span>
+        <div>
+          <span class="font-bold block text-sm">تتبع شحنتك لحظة بلحظة</span>
+          <span class="text-[#52525b]">يمكنك متابعة حالة التوضيب والتسليم لشركة الشحن أرامكس/سمسا في أي وقت عبر صفحة التتبع</span>
+        </div>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a href="/track?order_number=<%= order ? order.number : '' %>" class="btn-primary text-xs px-6 py-3">
+          تتبع الطلب الآن 🚚
+        </a>
+        <a href="/shop" class="btn-ghost text-xs px-6 py-3">
+          متابعة التسوق 🛍️
+        </a>
+        <button onclick="window.print()" class="btn-neutral text-xs px-4 py-3">
+          طباعة الفاتورة 🖨️
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</div>

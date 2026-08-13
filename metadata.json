@@ -1,0 +1,6 @@
+{
+  "name": "Miral Store",
+  "description": "متجر ميرال للحلي والفساتين والهدايا الفاخرة - نظام متكامل مع سلة (Salla API)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

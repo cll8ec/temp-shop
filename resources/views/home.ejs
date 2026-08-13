@@ -1,0 +1,352 @@
+<!-- HERO -->
+<section class="py-12 sm:py-20 bg-[#f4f4f5] border-b border-[#ececee] relative overflow-hidden">
+  <div class="container-rtl relative z-10">
+    <div class="grid lg:grid-cols-12 gap-8 items-center">
+      
+      <div class="lg:col-span-7 text-right">
+        <div class="flex flex-wrap items-center gap-2 mb-6">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[12px] bg-[#09090b] text-white text-xs font-medium border border-[#2c2e34]">
+            <span class="w-2 h-2 rounded-full bg-[#ff5a00]"></span>
+            تشكيلة موسم 2026 الحصرية
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-[12px] bg-orange-100 text-[#ff5a00] text-xs font-bold border border-orange-200">
+            🏷️ كود الخصم: <strong class="font-mono text-sm">MIRAL10</strong> (خصم 10%)
+          </span>
+        </div>
+        
+        <h1 class="text-4xl sm:text-6xl font-extrabold text-[#09090b] tracking-tight leading-[1.1] mb-6">
+          أناقة صُممت لتدوم، وتُهدى بكل حب ✨
+        </h1>
+        
+        <p class="text-base sm:text-lg text-[#52525b] leading-relaxed max-w-2xl mb-8">
+          اكتشف تشكيلة ميرال الفاخرة من الفساتين النسائية، الحلي، وبوكسات الهدايا المصممة بعناية فائقة. شحن فوري وتغليف مجاني فاخر لكافة طلبات المملكة.
+        </p>
+        
+        <!-- High Conversion CTA Buttons -->
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="/shop" class="btn-primary text-sm px-8 py-4 shadow-lg hover:shadow-xl transition-all">
+            تسوق التشكيلة الفاخرة الآن &larr;
+          </a>
+          <a href="/track" class="btn-ghost text-sm px-6 py-4">
+            تتبع شحنتك 🚚
+          </a>
+          <a href="/case-studies" class="btn-neutral text-sm px-5 py-4">
+            تجارب العملاء ✨
+          </a>
+        </div>
+
+        <!-- Metrics Row -->
+        <div class="mt-12 pt-8 border-t border-[#ececee] grid grid-cols-3 gap-6 max-w-lg">
+          <div>
+            <span class="block text-2xl sm:text-3xl font-extrabold text-[#09090b]">+10k</span>
+            <span class="text-xs text-[#71717a]">عميل سعيد</span>
+          </div>
+          <div>
+            <span class="block text-2xl sm:text-3xl font-extrabold text-[#09090b]">+500</span>
+            <span class="text-xs text-[#71717a]">قطعة حصرية</span>
+          </div>
+          <div>
+            <span class="block text-2xl sm:text-3xl font-extrabold text-[#09090b]">4.9★</span>
+            <span class="text-xs text-[#71717a]">تقييم المتاجر</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Featured Visual Card -->
+      <div class="lg:col-span-5">
+        <div class="card-awesomic bg-[#18181b] text-white p-8 relative overflow-hidden border border-[#27272a] shadow-xl">
+          <div class="absolute -top-12 -left-12 w-48 h-48 rounded-full bg-[#ff5a00]/10 blur-3xl"></div>
+          
+          <div class="relative z-10">
+            <div class="flex justify-between items-start mb-12">
+              <span class="badge-ember">عرض خاص</span>
+              <span class="text-xs text-[#a1a1aa] font-mono">Salla SKU #8821</span>
+            </div>
+
+            <div class="text-center py-6">
+              <div class="text-8xl mb-6 animate-bounce duration-1000">💎</div>
+              <h3 class="text-2xl font-bold text-white mb-2"><%= featured[0] ? featured[0].name : 'طقم الفخامة الزفير' %></h3>
+              <p class="text-xs text-[#a1a1aa] leading-relaxed"><%= featured[0] ? featured[0].description : 'مطلي بالذهب عيار 18 مع زركون نقي وتغليف مخملي فاخر' %></p>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-[#27272a] flex items-center justify-between">
+              <div>
+                <span class="text-xs text-[#a1a1aa] block">السعر الحالي</span>
+                <span class="text-xl font-bold text-white"><%= featured[0] ? (featured[0].sale_price || featured[0].price) : 280 %> ر.س</span>
+              </div>
+              <a href="/shop/<%= featured[0] ? featured[0].id : 1 %>" class="btn-primary bg-white text-[#09090b] border-white hover:bg-[#f4f4f5] text-xs px-5 py-2.5">
+                تأكيد الشراء
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES GRID -->
+<section class="py-16 bg-[#f4f4f5]">
+  <div class="container-rtl">
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#09090b] tracking-tight">أقسام المتجر</h2>
+        <p class="text-xs sm:text-sm text-[#71717a] mt-1">تصفّح المنتجات حسب الفئة المطلوبة</p>
+      </div>
+      <a href="/categories" class="btn-neutral text-xs px-4 py-2">عرض جميع الأقسام &rarr;</a>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-4">
+      <% categories.forEach(function(cat) { %>
+        <a href="/shop?category=<%= encodeURIComponent(cat.name) %>"
+           class="card-awesomic p-3.5 sm:p-6 hover:border-[#09090b] transition-all text-center group flex flex-col items-center justify-center">
+          <div class="text-3xl sm:text-4xl mb-2 sm:mb-3 group-hover:scale-110 transition-transform"><%= cat.icon %></div>
+          <span class="font-bold text-[#09090b] text-xs sm:text-sm"><%= cat.name %></span>
+        </a>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="py-12 sm:py-16 bg-white border-y border-[#ececee]">
+  <div class="container-rtl">
+    <div class="flex items-end justify-between mb-6 sm:mb-10">
+      <div>
+        <h2 class="text-xl sm:text-3xl font-bold text-[#09090b] tracking-tight">أحدث التشكيلات</h2>
+        <p class="text-xs sm:text-sm text-[#71717a] mt-1">منتجات محدثة متزامنة مباشرة مع مخزون سلة</p>
+      </div>
+      <a href="/shop" class="btn-neutral text-xs px-3 sm:px-4 py-2">تسوق المتجر &larr;</a>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
+      <% featured.forEach(function(product) { %>
+        <div class="card-awesomic p-3 sm:p-4 group flex flex-col justify-between hover:border-[#09090b] transition-all">
+          <div class="relative aspect-square overflow-hidden rounded-[16px] sm:rounded-[24px] bg-[#f4f4f5] mb-3 sm:mb-4">
+            <img src="<%= product.thumbnail_url %>" alt="<%= product.name %>" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+            
+            <% if (product.sale_price) { %>
+              <span class="absolute top-2 right-2 sm:top-3 sm:right-3 badge-ember text-[10px] sm:text-xs">
+                خصم <%= Math.round((1 - product.sale_price / product.price) * 100) %>%
+              </span>
+            <% } %>
+
+            <button onclick="toggleWishlist(<%= product.id %>)" class="absolute top-2 left-2 sm:top-3 sm:left-3 w-7 h-7 sm:w-9 sm:h-9 rounded-[10px] sm:rounded-[12px] bg-white/90 backdrop-blur border border-[#ececee] flex items-center justify-center text-xs sm:text-sm hover:bg-white transition">
+              ❤️
+            </button>
+          </div>
+
+          <div class="flex flex-col flex-grow">
+            <span class="text-[10px] sm:text-[11px] font-medium text-[#71717a] mb-0.5"><%= product.category ? product.category.name : '' %></span>
+            <a href="/shop/<%= product.id %>" class="font-bold text-[#09090b] hover:underline line-clamp-1 mb-1.5 text-xs sm:text-sm">
+              <%= product.name %>
+            </a>
+
+            <div class="flex items-center gap-1 text-[11px] sm:text-xs text-[#ff5a00] mb-3">
+              <span>★ <%= product.reviews_avg_rating %></span>
+              <span class="text-[#a1a1aa]">(<%= product.reviews_count %>)</span>
+            </div>
+
+            <div class="mt-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pt-2.5 border-t border-[#ececee]">
+              <div>
+                <span class="text-sm sm:text-base font-bold text-[#09090b]">
+                  <%= product.sale_price || product.price %> <span class="currency-sar">ر.س</span>
+                </span>
+                <% if (product.sale_price) { %>
+                  <span class="text-[10px] sm:text-xs text-[#a1a1aa] line-through block"><%= product.price %> <span class="currency-sar">ر.س</span></span>
+                <% } %>
+              </div>
+
+              <button onclick="addToCart(<%= product.id %>)" class="btn-primary w-full sm:w-auto text-[11px] sm:text-xs px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-[10px] sm:rounded-[12px]" title="إضافة للسلة">
+                + إضــافة
+              </button>
+            </div>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- REAL REVIEWS SECTION WITH STAR RATING DISTRIBUTION -->
+<section class="py-16 bg-[#f4f4f5]">
+  <div class="container-rtl">
+    <div class="text-center max-w-xl mx-auto mb-10">
+      <span class="badge-ember mb-3">تقييمات موثقة</span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-[#09090b] tracking-tight">آراء وتقييمات العملاء الموثقة</h2>
+      <p class="text-xs sm:text-sm text-[#71717a] mt-1.5">تجارب حقيقية لعملاء متجر ميرال بعد الاستلام والتغليف</p>
+    </div>
+
+    <!-- Rating Summary Bar -->
+    <div class="card-awesomic bg-white p-6 sm:p-8 mb-10 border border-[#ececee] grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+      <div class="md:col-span-4 text-center md:border-l md:border-[#ececee] md:pl-8">
+        <span class="text-5xl font-extrabold text-[#09090b] block mb-1">4.9</span>
+        <div class="text-[#ff5a00] text-lg mb-1">★★★★★</div>
+        <p class="text-xs text-[#71717a]">استناداً إلى أكثر من 2,450 تقييم موثق عبر منصة سلة</p>
+      </div>
+
+      <div class="md:col-span-8 space-y-2 text-xs">
+        <div class="flex items-center gap-3">
+          <span class="w-12 text-[#09090b] font-bold">5 نجوم</span>
+          <div class="flex-grow h-2.5 bg-[#f4f4f5] rounded-full overflow-hidden">
+            <div class="h-full bg-[#ff5a00] rounded-full" style="width: 92%"></div>
+          </div>
+          <span class="w-10 text-[#71717a] text-left">92%</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="w-12 text-[#09090b] font-bold">4 نجوم</span>
+          <div class="flex-grow h-2.5 bg-[#f4f4f5] rounded-full overflow-hidden">
+            <div class="h-full bg-[#ff5a00] rounded-full" style="width: 6%"></div>
+          </div>
+          <span class="w-10 text-[#71717a] text-left">6%</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="w-12 text-[#09090b] font-bold">3 نجوم</span>
+          <div class="flex-grow h-2.5 bg-[#f4f4f5] rounded-full overflow-hidden">
+            <div class="h-full bg-[#ff5a00] rounded-full" style="width: 2%"></div>
+          </div>
+          <span class="w-10 text-[#71717a] text-left">2%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Testimonial Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="card-awesomic p-6 bg-white relative">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-1 text-[#ff5a00] text-sm">★★★★★</div>
+          <span class="badge-filled text-[10px]">مشتري محقق 🏷️</span>
+        </div>
+        <p class="text-[#3f3f46] text-xs sm:text-sm leading-relaxed mb-6">"رائع جداً، الجودة فوق الممتاز والتوصيل كان سريع جداً والتغليف فخم ينفع هدية مباشرة بدون أي عناء."</p>
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-full bg-[#09090b] text-white font-bold text-xs flex items-center justify-center">م</div>
+          <div>
+            <span class="font-bold text-[#09090b] text-xs block">محمد الردادي</span>
+            <span class="text-[10px] text-[#71717a]">الرياض — طقم الفخامة الزفير</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-awesomic p-6 bg-white relative">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-1 text-[#ff5a00] text-sm">★★★★★</div>
+          <span class="badge-filled text-[10px]">مشتري محقق 🏷️</span>
+        </div>
+        <p class="text-[#3f3f46] text-xs sm:text-sm leading-relaxed mb-6">"يجننن ويستحق التجربة ☺️ شكراً من القلب على الفستان والهدية الرائعة والتفاصيل الجذابة والتوصيل بنفس اليوم."</p>
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-full bg-[#09090b] text-white font-bold text-xs flex items-center justify-center">م</div>
+          <div>
+            <span class="font-bold text-[#09090b] text-xs block">مرام البارقي</span>
+            <span class="text-[10px] text-[#71717a]">جدة — فستان سهرة المخمل</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-awesomic p-6 bg-white relative">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-1 text-[#ff5a00] text-sm">★★★★★</div>
+          <span class="badge-filled text-[10px]">مشتري محقق 🏷️</span>
+        </div>
+        <p class="text-[#3f3f46] text-xs sm:text-sm leading-relaxed mb-6">"جداً أنيقة وجميلة، والسلسلة طلعت بالواقع أحلى بكثير من الصور، وتغليف العلبة المخملية فخم جدًا 😍❤️."</p>
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-full bg-[#09090b] text-white font-bold text-xs flex items-center justify-center">ح</div>
+          <div>
+            <span class="font-bold text-[#09090b] text-xs block">حسن العتيبي</span>
+            <span class="text-[10px] text-[#71717a]">الدمام — سلسال اللؤلؤ الماسي</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP & SHOWROOM DIRECTIONS SECTION -->
+<section class="py-16 bg-white border-y border-[#ececee]">
+  <div class="container-rtl">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      
+      <div class="lg:col-span-5 text-right">
+        <span class="badge-ember mb-3">معارض ميرال الحية</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#09090b] mb-4">تفضل بزيارة معرضنا الرئيسي بالرياض 📍</h2>
+        <p class="text-xs sm:text-sm text-[#52525b] leading-relaxed mb-6">
+          يمكنك معاينة تشكيلات الحلي والقطع الماسية والفساتين بنفسك وتجربة خدمات الإهداء والتغليف الفوري في معرضنا بمركز الرياض.
+        </p>
+
+        <div class="space-y-4 text-xs sm:text-sm mb-6">
+          <div class="flex items-center gap-3 p-3 bg-[#f4f4f5] rounded-[16px] border border-[#ececee]">
+            <span class="text-xl">🏢</span>
+            <div>
+              <strong class="text-[#09090b] block">العنوان:</strong>
+              <span class="text-[#71717a]">طريق الملك فهد، حي العليا، الرياض 12211</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 p-3 bg-[#f4f4f5] rounded-[16px] border border-[#ececee]">
+            <span class="text-xl">⏰</span>
+            <div>
+              <strong class="text-[#09090b] block">ساعات العمل:</strong>
+              <span class="text-[#71717a]">السبت - الخميس: 9:00 صباحاً حتى 11:00 مساءً</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 p-3 bg-[#f4f4f5] rounded-[16px] border border-[#ececee]">
+            <span class="text-xl">📞</span>
+            <div>
+              <strong class="text-[#09090b] block">الهاتف المباشر والواتساب:</strong>
+              <span class="text-[#71717a] font-mono" dir="ltr">+966 50 000 0000</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://maps.google.com/?q=24.7136,46.6753" target="_blank" rel="noopener noreferrer" class="btn-primary text-xs px-6 py-3.5 inline-flex items-center gap-2">
+          <span>فتح الاتجاهات على خرائط جوجل 🗺️</span>
+        </a>
+      </div>
+
+      <!-- Simulated Interactive Map Frame -->
+      <div class="lg:col-span-7">
+        <div class="card-awesomic p-2 bg-[#18181b] border border-[#27272a] shadow-xl overflow-hidden relative">
+          <div class="aspect-video w-full rounded-[28px] bg-slate-800 relative flex items-center justify-center text-white overflow-hidden">
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d115960.27457492167!2d46.6753!3d24.7136!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2f03890d489399%3A0xba974d1c98e79fd5!2sRiyadh%20Saudi%20Arabia!5e0!3m2!1sen!2ssa!4v1620000000000!5m2!1sen!2ssa" 
+              class="w-full h-full border-0 rounded-[26px] opacity-90"
+              allowfullscreen="" 
+              loading="lazy"
+              title="معرض ميرال الرياض">
+            </iframe>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FAQ SUMMARY SECTION -->
+<section class="py-16 bg-[#f4f4f5]">
+  <div class="container-rtl max-w-4xl">
+    <div class="text-center mb-10">
+      <span class="badge-ember mb-3">إجابات سريعة</span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-[#09090b] tracking-tight">الأسئلة الأكثر شيوعاً</h2>
+      <p class="text-xs sm:text-sm text-[#71717a] mt-1.5">كل ما يهمك حول التغليف، الشحن، والاستبدال</p>
+    </div>
+
+    <div class="space-y-4 mb-8">
+      <div class="card-awesomic p-5 bg-white">
+        <h4 class="font-extrabold text-[#09090b] text-sm mb-2">كم تستغرق مدة التوصيل داخل المملكة؟</h4>
+        <p class="text-xs text-[#52525b] leading-relaxed">يتم التوصيل داخل الرياض خلال 24-48 ساعة عمل، وباقي المدن والمحافظات خلال 2-4 أيام عمل عبر أرامكس وسمسا.</p>
+      </div>
+
+      <div class="card-awesomic p-5 bg-white">
+        <h4 class="font-extrabold text-[#09090b] text-sm mb-2">هل التغليف مجاني مع الهدايا؟</h4>
+        <p class="text-xs text-[#52525b] leading-relaxed">نعم، جميع طلبات متجر ميرال تخرج في علب مخملية فاخرة وجاهزة للإهداء المباشر بدون أي تكلفة إضافية.</p>
+      </div>
+    </div>
+
+    <div class="text-center">
+      <a href="/faq" class="btn-ghost text-xs px-6 py-3 font-bold">
+        عرض جميع الأسئلة الشائعة FAQ &rarr;
+      </a>
+    </div>
+  </div>
+</section>
+

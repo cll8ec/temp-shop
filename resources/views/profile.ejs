@@ -1,0 +1,41 @@
+<div class="py-12 bg-[#f4f4f5]">
+  <div class="container-rtl max-w-3xl">
+    
+    <div class="mb-8">
+      <h1 class="text-3xl font-extrabold text-[#09090b] tracking-tight mb-1">الملف الشخصي 👤</h1>
+      <p class="text-[#71717a] text-xs sm:text-sm">إدارة بيانات حسابك وتحديث معلوماتك الشخصية الأساسية</p>
+    </div>
+
+    <% if (typeof successMessage !== 'undefined' && successMessage) { %>
+      <div class="mb-6 p-4 rounded-[16px] bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+        <%= successMessage %>
+      </div>
+    <% } %>
+
+    <div class="card-awesomic p-6 sm:p-8 bg-white space-y-6">
+      <form action="/account/profile" method="POST" class="space-y-4 text-xs sm:text-sm">
+        <div>
+          <label class="block font-bold text-[#18181b] mb-1.5">الاسم الكامل *</label>
+          <input type="text" name="name" value="<%= currentUser ? currentUser.name : '' %>" required class="input-awesomic text-xs py-3">
+        </div>
+
+        <div>
+          <label class="block font-bold text-[#18181b] mb-1.5">البريد الإلكتروني *</label>
+          <input type="email" name="email" value="<%= currentUser ? currentUser.email : '' %>" required class="input-awesomic text-xs py-3">
+        </div>
+
+        <div>
+          <label class="block font-bold text-[#18181b] mb-1.5">رقم الجوال</label>
+          <input type="tel" name="phone" value="<%= currentUser ? (currentUser.phone || '') : '' %>" class="input-awesomic text-xs py-3 dir-ltr text-right" placeholder="05xxxxxxxx">
+        </div>
+
+        <div class="pt-4 border-t border-[#ececee]">
+          <button type="submit" class="btn-primary text-xs px-6 py-3 font-bold rounded-[14px]">
+            حفظ والتحديث &larr;
+          </button>
+        </div>
+      </form>
+    </div>
+
+  </div>
+</div>

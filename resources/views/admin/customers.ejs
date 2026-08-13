@@ -1,0 +1,55 @@
+<div class="py-10 bg-[#f4f4f5]">
+  <div class="container-rtl">
+    
+    <div class="flex items-center justify-between mb-8 pb-6 border-b border-[#ececee]">
+      <div>
+        <h1 class="text-3xl font-extrabold text-[#09090b] tracking-tight">قائمة عملاء متجر ميرال 👥</h1>
+        <p class="text-xs text-[#71717a] mt-1">عرض العملاء المسجلين وسجل نشاطاتهم</p>
+      </div>
+      <a href="/admin" class="btn-neutral text-xs py-2.5 px-4">&rarr; العودة للوحة التحكم</a>
+    </div>
+
+    <!-- Admin Nav Tabs -->
+    <div class="flex items-center gap-2 mb-8 overflow-x-auto pb-2">
+      <a href="/admin" class="btn-neutral text-xs py-2 px-4 whitespace-nowrap">نظرة عامة</a>
+      <a href="/admin/products" class="btn-neutral text-xs py-2 px-4 whitespace-nowrap">المنتجات</a>
+      <a href="/admin/orders" class="btn-neutral text-xs py-2 px-4 whitespace-nowrap">الطلبات</a>
+      <a href="/admin/customers" class="btn-neutral text-xs py-2 px-4 whitespace-nowrap bg-[#09090b] text-white border-[#09090b]">العملاء</a>
+      <a href="/admin/settings" class="btn-neutral text-xs py-2 px-4 whitespace-nowrap">إعدادات سلة ⚙️</a>
+    </div>
+
+    <div class="card-awesomic p-6 bg-white">
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-right">
+          <thead>
+            <tr class="border-b border-[#ececee] text-[#71717a] font-bold">
+              <th class="pb-3 px-2">معرف العميل</th>
+              <th class="pb-3 px-2">الاسم الكامل</th>
+              <th class="pb-3 px-2">البريد الإلكتروني</th>
+              <th class="pb-3 px-2">رقم الجوال</th>
+              <th class="pb-3 px-2">الصلاحية</th>
+              <th class="pb-3 px-2">تاريخ التسجيل</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#f4f4f5]">
+            <% users.forEach(function(usr) { %>
+              <tr class="hover:bg-[#fafafa]">
+                <td class="py-3 px-2 font-mono font-bold text-[#09090b]">#USR-00<%= usr.id %></td>
+                <td class="py-3 px-2 font-bold text-[#09090b]"><%= usr.name %></td>
+                <td class="py-3 px-2 text-[#52525b] font-mono"><%= usr.email %></td>
+                <td class="py-3 px-2 text-[#52525b] font-mono dir-ltr text-right"><%= usr.phone || 'غير مدخل' %></td>
+                <td class="py-3 px-2">
+                  <span class="px-2.5 py-1 rounded-full text-[10px] font-bold <%= usr.is_admin ? 'bg-amber-100 text-amber-900 border border-amber-200' : 'bg-slate-100 text-slate-800' %>">
+                    <%= usr.is_admin ? '👑 مسؤول النظام' : '👤 عميل متجر' %>
+                  </span>
+                </td>
+                <td class="py-3 px-2 text-[#71717a]"><%= new Date(usr.created_at).toLocaleDateString('ar-SA') %></td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>

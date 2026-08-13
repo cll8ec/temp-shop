@@ -1,0 +1,74 @@
+<div class="py-10 bg-[#f4f4f5]">
+  <div class="container-rtl">
+    
+    <div class="flex items-center justify-between mb-8 pb-6 border-b border-[#ececee]">
+      <div>
+        <h1 class="text-3xl font-extrabold text-[#09090b] tracking-tight">إدارة الطلبات وشحنات سلة 🚚</h1>
+        <p class="text-xs text-[#71717a] mt-1">تعديل حالة الشحن وتأكيد طلبات المبيعات في المتجر</p>
+      </div>
+      <a href="/admin" class="btn-neutral text-xs py-2.5 px-4">&rarr; العودة للوحة التحكم</a>
+    </div>
+
+    <!-- Admin Nav Tabs -->
+    <div class="flex items-center gap-2 mb-8 overflow-x-auto pb-2">
+      <a href="/admin" class="btn-neutral text-xs py-2 px-4 whitespace-nowrap">نظرة عامة</a>
+      <a href="/admin/products" class="btn-neutral text-xs py-2 px-4 whitespace-nowrap">المنتجات</a>
+      <a href="/admin/orders" class="btn-neutral text-xs py-2 px-4 whitespace-nowrap bg-[#09090b] text-white border-[#09090b]">الطلبات</a>
+      <a href="/admin/customers" class="btn-neutral text-xs py-2 px-4 whitespace-nowrap">العملاء</a>
+      <a href="/admin/settings" class="btn-neutral text-xs py-2 px-4 whitespace-nowrap">إعدادات سلة ⚙️</a>
+    </div>
+
+    <div class="card-awesomic p-6 bg-white">
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-right">
+          <thead>
+            <tr class="border-b border-[#ececee] text-[#71717a] font-bold">
+              <th class="pb-3 px-2">رقم الطلب</th>
+              <th class="pb-3 px-2">العميل والجوال</th>
+              <th class="pb-3 px-2">العنوان والمدينة</th>
+              <th class="pb-3 px-2">المبلغ الكلي</th>
+              <th class="pb-3 px-2">تحديث حالة الطلب</th>
+              <th class="pb-3 px-2">التاريخ</th>
+              <th class="pb-3 px-2">معاينة</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#f4f4f5]">
+            <% orders.forEach(function(ord) { %>
+              <tr class="hover:bg-[#fafafa]">
+                <td class="py-3 px-2">
+                  <span class="font-bold text-[#09090b] block">#<%= ord.number %></span>
+                  <span class="text-[10px] text-[#71717a] font-mono"><%= ord.salla_order_id %></span>
+                </td>
+                <td class="py-3 px-2">
+                  <span class="font-bold text-[#09090b] block"><%= ord.shipping_name %></span>
+                  <span class="text-[11px] text-[#71717a] font-mono dir-ltr text-right"><%= ord.shipping_phone %></span>
+                </td>
+                <td class="py-3 px-2 text-[#52525b]">
+                  <span class="font-bold block"><%= ord.shipping_city %></span>
+                  <span class="text-[11px] text-[#71717a] truncate max-w-[150px] block"><%= ord.shipping_address %></span>
+                </td>
+                <td class="py-3 px-2 font-extrabold text-[#09090b]"><%= ord.total %> ر.س</td>
+                <td class="py-3 px-2">
+                  <form action="/admin/orders/update-status" method="POST" class="flex items-center gap-1">
+                    <input type="hidden" name="order_id" value="<%= ord.id %>">
+                    <select name="status" onchange="this.form.submit()" class="input-awesomic text-[11px] py-1 px-2 bg-white">
+                      <option value="processing" <%= ord.status && ord.status.value === 'processing' ? 'selected' : '' %>>جاري التجهيز</option>
+                      <option value="shipped" <%= ord.status && ord.status.value === 'shipped' ? 'selected' : '' %>>تم الشحن 🚚</option>
+                      <option value="delivered" <%= ord.status && ord.status.value === 'delivered' ? 'selected' : '' %>>تم التوصيل ✅</option>
+                      <option value="cancelled" <%= ord.status && ord.status.value === 'cancelled' ? 'selected' : '' %>>ملغي ❌</option>
+                    </select>
+                  </form>
+                </td>
+                <td class="py-3 px-2 text-[#71717a]"><%= new Date(ord.created_at).toLocaleDateString('ar-SA') %></td>
+                <td class="py-3 px-2">
+                  <a href="/orders/<%= ord.id %>" class="btn-neutral text-[11px] py-1 px-2.5">الفاتورة</a>
+                </td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>

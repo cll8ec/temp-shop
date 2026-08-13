@@ -1,0 +1,61 @@
+<div class="min-h-[80vh] flex items-center justify-center py-16 px-4 bg-[#f4f4f5]">
+  <div class="max-w-xl w-full text-center space-y-6">
+    
+    <!-- Security Shield Icon -->
+    <div class="inline-flex items-center justify-center w-24 h-24 rounded-[28px] bg-red-100 text-red-600 border border-red-200 shadow-xl mb-2">
+      <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+      </svg>
+    </div>
+
+    <!-- Title & Status Code -->
+    <div>
+      <span class="px-3.5 py-1 rounded-[12px] bg-red-100 text-red-700 text-xs font-mono font-extrabold border border-red-200">
+        403 — FORBIDDEN ACCESS
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-[#09090b] tracking-tight mt-3 mb-2">
+        عفواً! ليس لديك صلاحيات الوصول لوحة الإدارة 🔒
+      </h1>
+      <p class="text-xs sm:text-sm text-[#52525b] leading-relaxed max-w-md mx-auto">
+        <%= typeof reason !== 'undefined' ? reason : 'لوحة التحكم مخصصة فقط لمدراء المتجر المخولين.' %>
+      </p>
+    </div>
+
+    <!-- Current User Status Card -->
+    <div class="card-awesomic p-6 bg-white border border-[#ececee] shadow-lg text-right text-xs space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-[#ececee]">
+        <span class="text-[#71717a] font-bold">حالة الحساب:</span>
+        <% if (typeof currentUser !== 'undefined' && currentUser) { %>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 font-bold border border-blue-200">
+            عميل متجر 👤
+          </span>
+        <% } else { %>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-100 text-gray-700 font-bold border border-gray-200">
+            زائر غير مسجل 🚪
+          </span>
+        <% } %>
+      </div>
+
+      <% if (typeof currentUser !== 'undefined' && currentUser) { %>
+        <div class="space-y-1">
+          <p class="text-[#09090b] font-bold">اسم المستخدم: <span class="font-normal text-[#52525b]"><%= currentUser.name %></span></p>
+          <p class="text-[#09090b] font-bold">البريد الإلكتروني: <span class="font-normal text-[#52525b]"><%= currentUser.email %></span></p>
+        </div>
+      <% } else { %>
+        <p class="text-[#52525b]">يتطلب هذا القسم تسجيل الدخول بحساب مدير متجر.</p>
+      <% } %>
+    </div>
+
+    <!-- Action CTAs -->
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+      <a href="/login" class="btn-primary w-full sm:w-auto text-xs px-6 py-3.5">
+        🔑 تسجيل الدخول بحساب مدير
+      </a>
+
+      <a href="/" class="btn-ghost w-full sm:w-auto text-xs px-6 py-3.5">
+        🛒 العودة للرئيسية
+      </a>
+    </div>
+
+  </div>
+</div>

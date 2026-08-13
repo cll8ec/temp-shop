@@ -1,0 +1,104 @@
+<div class="py-12 bg-[#f4f4f5]">
+  <div class="container-rtl">
+    
+    <!-- Shop Header -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+      <div>
+        <h1 class="text-3xl font-extrabold text-[#09090b] tracking-tight mb-1">معرض المنتجات</h1>
+        <p class="text-[#71717a] text-xs sm:text-sm">تصفح تشكيلة متجر ميرال الفاخرة المحدثة عبر منصة سلة</p>
+      </div>
+
+      <!-- Filters & Sorting -->
+      <form action="/shop" method="GET" class="flex flex-wrap items-center gap-2 text-xs">
+        <% if (selectedCategory) { %>
+          <input type="hidden" name="category" value="<%= selectedCategory %>">
+        <% } %>
+        
+        <input type="search" name="q" value="<%= searchQuery || '' %>" placeholder="بحث بالاسم أو الوصف..." class="input-awesomic text-xs py-2 px-3 w-44 sm:w-60">
+
+        <select name="sort" onchange="this.form.submit()" class="input-awesomic text-xs py-2 px-3 w-36 bg-white">
+          <option value="">تبييت الافتراضي</option>
+          <option value="price-asc" <%= currentSort === 'price-asc' ? 'selected' : '' %>>السعر: من الأقل للأعلى</option>
+          <option value="price-desc" <%= currentSort === 'price-desc' ? 'selected' : '' %>>السعر: من الأعلى للأقل</option>
+          <option value="rating" <%= currentSort === 'rating' ? 'selected' : '' %>>الأعلى تقييماً</option>
+        </select>
+
+        <% if (selectedCategory || searchQuery || currentSort) { %>
+          <a href="/shop" class="btn-neutral text-xs py-2 px-3">إلغاء التصفية ✕</a>
+        <% } %>
+      </form>
+    </div>
+
+    <!-- Category Pills -->
+    <div class="flex items-center gap-2 overflow-x-auto pb-4 mb-8 scrollbar-none">
+      <a href="/shop" class="btn-neutral text-xs py-2 px-4 whitespace-nowrap <%= !selectedCategory ? 'bg-[#09090b] text-white border-[#09090b]' : '' %>">
+        الكل
+      </a>
+      <% categories.forEach(function(cat) { %>
+        <a href="/shop?category=<%= encodeURIComponent(cat.name) %>" 
+           class="btn-neutral text-xs py-2 px-4 whitespace-nowrap <%= selectedCategory === cat.name ? 'bg-[#09090b] text-white border-[#09090b]' : '' %>">
+          <span><%= cat.icon %></span>
+          <span><%= cat.name %></span>
+        </a>
+      <% }); %>
+    </div>
+
+    <!-- Products Grid -->
+    <% if (products.length === 0) { %>
+      <div class="card-awesomic p-12 text-center my-8">
+        <div class="text-6xl mb-4">🔍</div>
+        <h3 class="text-lg font-bold text-[#09090b] mb-2">لم نجد منتجات تطابق بحثك</h3>
+        <p class="text-[#71717a] text-xs sm:text-sm mb-6">جرب تغيير كلمات البحث أو اختيار قسم آخر</p>
+        <a href="/shop" class="btn-primary text-xs px-6 py-2.5">عرض كافة المنتجات</a>
+      </div>
+    <% } else { %>
+      <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
+        <% products.forEach(function(product) { %>
+          <div class="card-awesomic p-3 sm:p-4 group flex flex-col justify-between hover:border-[#09090b] transition-all">
+            <div class="relative aspect-square overflow-hidden rounded-[16px] sm:rounded-[24px] bg-[#f4f4f5] mb-3 sm:mb-4">
+              <img src="<%= product.thumbnail_url %>" alt="<%= product.name %>" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+              
+              <% if (product.sale_price) { %>
+                <span class="absolute top-2 right-2 sm:top-3 sm:right-3 badge-ember text-[10px] sm:text-xs">
+                  خصم <%= Math.round((1 - product.sale_price / product.price) * 100) %>%
+                </span>
+              <% } %>
+
+              <button onclick="toggleWishlist(<%= product.id %>)" class="absolute top-2 left-2 sm:top-3 sm:left-3 w-7 h-7 sm:w-9 sm:h-9 rounded-[10px] sm:rounded-[12px] bg-white/90 backdrop-blur border border-[#ececee] flex items-center justify-center text-xs sm:text-sm hover:bg-white transition">
+                ❤️
+              </button>
+            </div>
+
+            <div class="flex flex-col flex-grow">
+              <span class="text-[10px] sm:text-[11px] font-medium text-[#71717a] mb-0.5"><%= product.category ? product.category.name : '' %></span>
+              <a href="/shop/<%= product.id %>" class="font-bold text-[#09090b] hover:underline line-clamp-1 mb-1.5 text-xs sm:text-sm">
+                <%= product.name %>
+              </a>
+
+              <div class="flex items-center gap-1 text-[11px] sm:text-xs text-[#ff5a00] mb-3">
+                <span>★ <%= product.reviews_avg_rating %></span>
+                <span class="text-[#a1a1aa]">(<%= product.reviews_count %>)</span>
+              </div>
+
+              <div class="mt-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pt-2.5 border-t border-[#ececee]">
+                <div>
+                  <span class="text-sm sm:text-base font-bold text-[#09090b]">
+                    <%= product.sale_price || product.price %> <span class="currency-sar">ر.س</span>
+                  </span>
+                  <% if (product.sale_price) { %>
+                    <span class="text-[10px] sm:text-xs text-[#a1a1aa] line-through block"><%= product.price %> <span class="currency-sar">ر.س</span></span>
+                  <% } %>
+                </div>
+
+                <button onclick="addToCart(<%= product.id %>)" class="btn-primary w-full sm:w-auto text-[11px] sm:text-xs px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-[10px] sm:rounded-[12px]" title="إضافة للسلة">
+                  + إضــافة
+                </button>
+              </div>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    <% } %>
+
+  </div>
+</div>

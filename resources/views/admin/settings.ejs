@@ -1,0 +1,73 @@
+<div class="py-10 bg-[#f4f4f5]">
+  <div class="container-rtl max-w-4xl">
+    
+    <div class="flex items-center justify-between mb-8 pb-6 border-b border-[#ececee]">
+      <div>
+        <h1 class="text-3xl font-extrabold text-[#09090b] tracking-tight">إعدادات سلة وربط الـ API ⚙️</h1>
+        <p class="text-xs text-[#71717a] mt-1">تكوين مفاتيح الربط مع سلة Salla App Store ومعلومات المتجر</p>
+      </div>
+      <a href="/admin" class="btn-neutral text-xs py-2.5 px-4">&rarr; العودة للوحة التحكم</a>
+    </div>
+
+    <!-- Admin Nav Tabs -->
+    <div class="flex items-center gap-2 mb-8 overflow-x-auto pb-2">
+      <a href="/admin" class="btn-neutral text-xs py-2 px-4 whitespace-nowrap">نظرة عامة</a>
+      <a href="/admin/products" class="btn-neutral text-xs py-2 px-4 whitespace-nowrap">المنتجات</a>
+      <a href="/admin/orders" class="btn-neutral text-xs py-2 px-4 whitespace-nowrap">الطلبات</a>
+      <a href="/admin/customers" class="btn-neutral text-xs py-2 px-4 whitespace-nowrap">العملاء</a>
+      <a href="/admin/settings" class="btn-neutral text-xs py-2 px-4 whitespace-nowrap bg-[#09090b] text-white border-[#09090b]">إعدادات سلة ⚙️</a>
+    </div>
+
+    <% if (typeof successMessage !== 'undefined' && successMessage) { %>
+      <div class="mb-6 p-4 rounded-[16px] bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold">
+        <%= successMessage %>
+      </div>
+    <% } %>
+
+    <div class="card-awesomic p-6 sm:p-8 bg-white space-y-6">
+      <form action="/admin/settings" method="POST" class="space-y-4 text-xs sm:text-sm">
+        <h3 class="font-bold text-[#09090b] text-base border-b border-[#ececee] pb-3">معلومات المتجر الأساسية</h3>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-bold text-[#18181b] mb-1.5">اسم المتجر *</label>
+            <input type="text" name="store_name" value="<%= settings.store_name %>" required class="input-awesomic text-xs py-3">
+          </div>
+          <div>
+            <label class="block font-bold text-[#18181b] mb-1.5">هاتف خدمة العملاء *</label>
+            <input type="text" name="store_phone" value="<%= settings.store_phone %>" required class="input-awesomic text-xs py-3 dir-ltr text-right">
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-[#18181b] mb-1.5">البريد الإلكتروني للإنذارات *</label>
+          <input type="email" name="store_email" value="<%= settings.store_email %>" required class="input-awesomic text-xs py-3">
+        </div>
+
+        <h3 class="font-bold text-[#09090b] text-base border-b border-[#ececee] pb-3 pt-4">بيانات تاجر سلة (Salla Merchant Credentials)</h3>
+
+        <div>
+          <label class="block font-bold text-[#18181b] mb-1.5">اسم التاجر في سلة *</label>
+          <input type="text" name="salla_merchant" value="<%= settings.salla_merchant %>" required class="input-awesomic text-xs py-3">
+        </div>
+
+        <div class="p-4 bg-[#fafafa] rounded-[18px] border border-[#ececee] space-y-3">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-[#09090b]">رابط استقبال الـ Webhook الخاص بالموقع:</span>
+            <span class="badge-ember">POST Endpoint</span>
+          </div>
+          <code class="block font-mono text-[11px] bg-white p-3 rounded-[12px] border border-[#ececee] text-[#09090b] dir-ltr text-left">
+            https://your-domain.com/api/salla/webhook
+          </code>
+        </div>
+
+        <div class="pt-4 border-t border-[#ececee]">
+          <button type="submit" class="btn-primary text-xs px-6 py-3.5 font-bold rounded-[14px]">
+            حفظ إعدادات سلة &larr;
+          </button>
+        </div>
+      </form>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,70 @@
+<div class="py-12 bg-[#f4f4f5]">
+  <div class="container-rtl max-w-2xl">
+    
+    <div class="text-center mb-8">
+      <div class="w-14 h-14 rounded-2xl bg-[#09090b] text-white flex items-center justify-center text-2xl mx-auto mb-3 font-bold border border-[#2c2e34]">
+        🚚
+      </div>
+      <h1 class="text-3xl font-extrabold text-[#09090b] tracking-tight mb-2">تتبع شحنتك المباشرة</h1>
+      <p class="text-[#71717a] text-xs sm:text-sm">أدخل رقم الطلب للتحقق فورياً من حالة التوصيل عبر سلة</p>
+    </div>
+
+    <div class="card-awesomic p-6 bg-white shadow-xl mb-8">
+      <form action="/track" method="GET" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-[#18181b] mb-1.5">رقم الطلب (مثال: 90214) *</label>
+          <div class="flex gap-2">
+            <input type="text" name="order_number" value="<%= queryOrder || '' %>" required class="input-awesomic text-xs py-3 flex-grow" placeholder="90214">
+            <button type="submit" class="btn-primary text-xs px-6 py-3 shrink-0">استعلام 🔍</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <% if (searched) { %>
+      <% if (foundOrder) { %>
+        <div class="card-awesomic p-6 bg-white space-y-6">
+          <div class="flex items-center justify-between pb-4 border-b border-[#ececee]">
+            <div>
+              <span class="text-xs text-[#71717a] block">رقم الطلب</span>
+              <span class="text-lg font-bold text-[#09090b]">#<%= foundOrder.number %></span>
+            </div>
+            <span class="badge-ember"><%= foundOrder.status ? foundOrder.status.label : 'جاري التجهيز' %></span>
+          </div>
+
+          <div class="space-y-3 text-xs text-[#52525b]">
+            <div class="flex justify-between">
+              <span>اسم العميل:</span>
+              <span class="font-bold text-[#09090b]"><%= foundOrder.shipping_name %></span>
+            </div>
+            <div class="flex justify-between">
+              <span>مدينة الشحن:</span>
+              <span class="font-bold text-[#09090b]"><%= foundOrder.shipping_city %></span>
+            </div>
+            <div class="flex justify-between">
+              <span>تاريخ الطلب:</span>
+              <span class="font-bold text-[#09090b]"><%= new Date(foundOrder.created_at).toLocaleDateString('ar-SA') %></span>
+            </div>
+            <div class="flex justify-between">
+              <span>إجمالي المبلغ:</span>
+              <span class="font-bold text-[#09090b]"><%= foundOrder.total %> ر.س</span>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-[#ececee]">
+            <a href="/orders/<%= foundOrder.id %>" class="btn-neutral w-full text-xs font-bold py-3 text-center block">
+              عرض تفاصيل الطلب الكاملة &rarr;
+            </a>
+          </div>
+        </div>
+      <% } else { %>
+        <div class="card-awesomic p-8 bg-white text-center text-xs text-[#71717a]">
+          <span class="text-4xl block mb-2">❌</span>
+          <p class="font-bold text-[#09090b] mb-1">لم نجد طلباً بهذا الرقم</p>
+          <p>تأكد من كتابة رقم الطلب بصورة صحيحة بدون رموز إضافية</p>
+        </div>
+      <% } %>
+    <% } %>
+
+  </div>
+</div>

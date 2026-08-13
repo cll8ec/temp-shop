@@ -1,0 +1,68 @@
+<div class="py-12 bg-[#f4f4f5]">
+  <div class="container-rtl max-w-4xl">
+    
+    <!-- Breadcrumb -->
+    <div class="flex items-center gap-2 text-xs text-[#71717a] mb-6">
+      <a href="/" class="hover:text-[#09090b]">الرئيسية</a>
+      <span>/</span>
+      <span class="text-[#09090b] font-bold">الأسئلة الشائعة FAQ</span>
+    </div>
+
+    <!-- Header Card -->
+    <div class="card-awesomic p-8 sm:p-10 mb-8 bg-white text-right">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-orange-700 text-xs font-bold mb-3">
+        <span>💡</span>
+        <span>مركز المساعدة وإجابات الاستفسارات</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-[#09090b] tracking-tight mb-2">الأسئلة الشائعة</h1>
+      <p class="text-xs sm:text-sm text-[#71717a]">كل ما تحتاج معرفته عن الشحن والتوصيل، طرق الدفع، التغليف، والاستبدال في متجر ميرال</p>
+    </div>
+
+    <!-- FAQ Accordion List -->
+    <div x-data="{ activeIndex: 0, searchQuery: '' }" class="space-y-4">
+      
+      <!-- Search inside FAQ -->
+      <div class="card-awesomic p-4 bg-white mb-6">
+        <input type="text" x-model="searchQuery" placeholder="ابحث في الأسئلة الشائعة (مثال: الشحن، التعديل، الدفع...)" class="input-awesomic py-3 text-xs sm:text-sm">
+      </div>
+
+      <% faqs.forEach(function(faq, index) { %>
+        <div 
+          x-show="!searchQuery || '<%= faq.q %>'.includes(searchQuery) || '<%= faq.a %>'.includes(searchQuery)"
+          class="card-awesomic p-5 bg-white transition-all duration-200"
+          :class="activeIndex === <%= index %> ? 'border-[#09090b] shadow-md' : 'hover:border-[#ececee]'"
+        >
+          <button 
+            type="button" 
+            @click="activeIndex = activeIndex === <%= index %> ? null : <%= index %>" 
+            class="w-full flex items-center justify-between text-right gap-4 focus:outline-none"
+          >
+            <span class="font-extrabold text-[#09090b] text-sm sm:text-base flex items-center gap-2">
+              <span class="text-[#ff5a00] font-mono text-xs">0<%= index + 1 %>.</span>
+              <span><%= faq.q %></span>
+            </span>
+            <span class="w-8 h-8 rounded-full bg-[#f4f4f5] border border-[#ececee] flex items-center justify-center text-sm font-bold shrink-0 transition-transform"
+                  :class="activeIndex === <%= index %> ? 'rotate-180 bg-[#09090b] text-white' : 'text-[#09090b]'">
+              ↓
+            </span>
+          </button>
+
+          <div x-show="activeIndex === <%= index %>" x-transition x-cloak class="pt-4 mt-3 border-t border-[#ececee] text-xs sm:text-sm text-[#52525b] leading-relaxed">
+            <%= faq.a %>
+          </div>
+        </div>
+      <% }); %>
+
+    </div>
+
+    <!-- Still Have Questions CTA -->
+    <div class="card-awesomic p-8 mt-12 bg-[#18181b] text-white text-center border border-[#27272a]">
+      <h3 class="text-xl font-bold mb-2">لم تجد إجابة لسؤالك؟</h3>
+      <p class="text-xs text-[#a1a1aa] mb-6">فريق خدمة العملاء متواجد على مدار الساعة لمساعدتك في اختيار الهدية المناسبة أو متابعة طلبك</p>
+      <a href="/contact" class="btn-primary bg-white text-[#09090b] border-white hover:bg-[#f4f4f5] text-xs px-6 py-3 font-bold inline-block">
+        تواصل مع الدعم الفني المباشر 💬
+      </a>
+    </div>
+
+  </div>
+</div>

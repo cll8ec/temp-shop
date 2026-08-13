@@ -1,0 +1,46 @@
+<div class="py-12 bg-[#f4f4f5]">
+  <div class="container-rtl max-w-4xl">
+    
+    <div class="mb-8 flex items-center justify-between">
+      <div>
+        <h1 class="text-3xl font-extrabold text-[#09090b] tracking-tight mb-1">سجل طلباتي 📦</h1>
+        <p class="text-[#71717a] text-xs sm:text-sm">قائمة بجميع الطلبات السابقة وحالات التوصيل المباشرة</p>
+      </div>
+      <a href="/track" class="btn-neutral text-xs px-4 py-2">تتبع شحنة برقم الطلب 🚚</a>
+    </div>
+
+    <% if (!orders || orders.length === 0) { %>
+      <div class="card-awesomic p-12 text-center my-8">
+        <div class="text-6xl mb-4">📦</div>
+        <h3 class="text-lg font-bold text-[#09090b] mb-2">لا توجد طلبات سابقة</h3>
+        <p class="text-[#71717a] text-xs sm:text-sm mb-6">قم بإجراء طلبك الأول من المتجر وسيطهر هنا فورياً</p>
+        <a href="/shop" class="btn-primary text-xs px-6 py-3">تسوق الآن</a>
+      </div>
+    <% } else { %>
+      <div class="space-y-4">
+        <% orders.forEach(function(ord) { %>
+          <div class="card-awesomic p-5 bg-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:border-[#09090b] transition">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="font-extrabold text-[#09090b] text-base">طلب #<%= ord.number %></span>
+                <span class="badge-ember text-[11px]"><%= ord.status ? ord.status.label : 'جاري التجهيز' %></span>
+              </div>
+              <p class="text-xs text-[#71717a]">التاريخ: <%= new Date(ord.created_at).toLocaleDateString('ar-SA') %> • الشحن إلى: <%= ord.shipping_city %></p>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-end gap-4 w-full sm:w-auto pt-3 sm:pt-0 border-t sm:border-0 border-[#ececee]">
+              <div class="text-right sm:text-left">
+                <span class="text-xs text-[#71717a] block">الإجمالي</span>
+                <span class="font-extrabold text-[#09090b] text-base"><%= ord.total %> <span class="currency-sar">ر.س</span></span>
+              </div>
+              <a href="/orders/<%= ord.id %>" class="btn-primary text-xs px-4 py-2.5">
+                التفاصيل &larr;
+              </a>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    <% } %>
+
+  </div>
+</div>

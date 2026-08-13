@@ -1,0 +1,204 @@
+<div class="py-12 bg-[#f4f4f5]">
+  <!-- Product Schema JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    "name": "<%= product.name %>",
+    "image": ["<%= product.thumbnail_url %>"],
+    "description": "<%= product.description.replace(/"/g, "'") %>",
+    "sku": "SALLA-<%= product.id %>",
+    "offers": {
+      "@type": "Offer",
+      "url": "https://miral.sa/shop/<%= product.id %>",
+      "priceCurrency": "SAR",
+      "price": "<%= product.sale_price || product.price %>",
+      "availability": "https://schema.org/InStock",
+      "itemCondition": "https://schema.org/NewCondition"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "<%= product.reviews_avg_rating %>",
+      "reviewCount": "<%= product.reviews_count %>"
+    }
+  }
+  </script>
+
+  <div class="container-rtl">
+    
+    <!-- Breadcrumb -->
+    <div class="flex items-center gap-2 text-xs text-[#71717a] mb-6">
+      <a href="/" class="hover:underline">الرئيسية</a>
+      <span>/</span>
+      <a href="/shop" class="hover:underline">المتجر</a>
+      <span>/</span>
+      <a href="/shop?category=<%= encodeURIComponent(product.category ? product.category.name : '') %>" class="hover:underline"><%= product.category ? product.category.name : '' %></a>
+      <span>/</span>
+      <span class="text-[#09090b] font-bold"><%= product.name %></span>
+    </div>
+
+    <!-- Main Product Section -->
+    <div class="grid lg:grid-cols-12 gap-8 items-start mb-16" x-data="{ mainImage: '<%= product.thumbnail_url %>', qty: 1, writeReviewModal: false }">
+      
+      <!-- Image Gallery -->
+      <div class="lg:col-span-6 space-y-4">
+        <div class="card-awesomic p-3 bg-white aspect-square relative overflow-hidden flex items-center justify-center">
+          <img :src="mainImage" alt="<%= product.name %>" class="w-full h-full object-cover rounded-[28px]">
+          
+          <% if (product.sale_price) { %>
+            <span class="absolute top-6 right-6 badge-ember text-xs font-bold">
+              خصم <%= Math.round((1 - product.sale_price / product.price) * 100) %>%
+            </span>
+          <% } %>
+        </div>
+
+        <% if (product.images && product.images.length > 1) { %>
+          <div class="flex gap-3 overflow-x-auto pb-2">
+            <% product.images.forEach(function(img) { %>
+              <button @click="mainImage = '<%= img %>'" class="w-20 h-20 rounded-[18px] bg-white border border-[#ececee] p-1 overflow-hidden shrink-0 transition hover:border-[#09090b]">
+                <img src="<%= img %>" alt="" class="w-full h-full object-cover rounded-[14px]">
+              </button>
+            <% }); %>
+          </div>
+        <% } %>
+      </div>
+
+      <!-- Product Details & Actions -->
+      <div class="lg:col-span-6 space-y-6">
+        <div>
+          <span class="badge-tag mb-3"><%= product.category ? product.category.name : '' %></span>
+          <h1 class="text-3xl font-extrabold text-[#09090b] tracking-tight mb-2"><%= product.name %></h1>
+          
+          <div class="flex items-center gap-2 text-xs text-[#ff5a00] mb-4">
+            <span class="font-bold">★ <%= product.reviews_avg_rating %></span>
+            <span class="text-[#a1a1aa]">(<%= product.reviews_count %> تقييم من العملاء)</span>
+            <span class="text-[#ececee]">•</span>
+            <span class="text-emerald-600 font-bold">متوفر بالمخزون (<%= product.stock %> قطعة)</span>
+          </div>
+
+          <div class="flex items-baseline gap-3 py-4 border-y border-[#ececee] my-4">
+            <span class="text-3xl font-extrabold text-[#09090b]">
+              <%= product.sale_price || product.price %> <span class="currency-sar text-base">ر.س</span>
+            </span>
+            <% if (product.sale_price) { %>
+              <span class="text-sm text-[#a1a1aa] line-through"><%= product.price %> <span class="currency-sar text-xs">ر.س</span></span>
+            <% } %>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold text-[#09090b] mb-2 uppercase tracking-wider">تفاصيل المنتج والوصف</h3>
+          <p class="text-xs sm:text-sm text-[#52525b] leading-relaxed">
+            <%= product.description %>
+          </p>
+        </div>
+
+        <!-- Quantity & Add to Cart -->
+        <div class="pt-4 border-t border-[#ececee] space-y-4">
+          <div class="flex items-center gap-4">
+            <span class="text-xs font-bold text-[#18181b]">الكمية:</span>
+            <div class="flex items-center border border-[#ececee] rounded-[14px] bg-white px-3 py-1.5">
+              <button @click="if(qty > 1) qty--" class="w-8 h-8 rounded-[10px] bg-[#fafafa] font-bold text-[#09090b] hover:bg-[#f4f4f5]">-</button>
+              <span class="px-4 font-bold text-sm text-[#09090b]" x-text="qty">1</span>
+              <button @click="if(qty < <%= product.stock %>) qty++" class="w-8 h-8 rounded-[10px] bg-[#fafafa] font-bold text-[#09090b] hover:bg-[#f4f4f5]">+</button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button @click="addToCart(<%= product.id %>, qty)" class="btn-primary flex-1 py-3.5 text-sm font-bold rounded-[14px]">
+              إضافة إلى سلة التسوق 🛒
+            </button>
+            <button onclick="toggleWishlist(<%= product.id %>)" class="btn-neutral p-3.5 rounded-[14px]" title="إضافة للمفضلة">
+              ❤️
+            </button>
+          </div>
+        </div>
+
+        <!-- Salla Guarantee Card -->
+        <div class="p-4 rounded-[20px] bg-[#fafafa] border border-[#ececee] text-xs space-y-2">
+          <div class="flex items-center gap-2 font-bold text-[#09090b]">
+            <span>🛡️</span>
+            <span>ضمان ميرال المباشر</span>
+          </div>
+          <p class="text-[#71717a] text-[11px] leading-relaxed">
+            منتج أصلي 100% مع ضمان تغليف هدايا فاخر وشحن آمن ومباشر لجميع مناطق المملكة عبر منصة سلة.
+          </p>
+        </div>
+
+        <!-- Review Write Button Modal Trigger -->
+        <div class="pt-2">
+          <button @click="writeReviewModal = true" class="btn-ghost text-xs px-5 py-2.5 w-full rounded-[14px] font-bold">
+            ✍️ كتابة تقييم وتجربة جديدة
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- CUSTOMER REVIEWS & RATINGS SECTION -->
+    <div class="pt-12 border-t border-[#ececee] mb-16">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-8 gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-[#09090b]">تقييمات المشتريات الموثقة ⭐</h2>
+          <p class="text-xs text-[#71717a]">تجارب عملائنا الحقيقيين لهذا المنتج</p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="text-2xl font-extrabold text-[#09090b]"><%= product.reviews_avg_rating %></span>
+          <div class="text-[#ff5a00] text-sm">★★★★★</div>
+          <span class="text-xs text-[#71717a]">(<%= product.reviews_count %> تقييم)</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="card-awesomic bg-white p-6">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-1 text-[#ff5a00] text-sm">★★★★★</div>
+            <span class="badge-filled text-[10px]">شراء موثق عبر سلة</span>
+          </div>
+          <p class="text-[#3f3f46] text-xs leading-relaxed mb-4">"وصلت الشحنة بتغليف رائع جداً، الخامة مطابقة تماماً للصورة وعلبة الهدية فخمة جداً!"</p>
+          <div class="flex items-center justify-between text-xs text-[#71717a]">
+            <span class="font-bold text-[#09090b]">سارة الشمري</span>
+            <span>منذ 3 أيام</span>
+          </div>
+        </div>
+
+        <div class="card-awesomic bg-white p-6">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-1 text-[#ff5a00] text-sm">★★★★★</div>
+            <span class="badge-filled text-[10px]">شراء موثق عبر سلة</span>
+          </div>
+          <p class="text-[#3f3f46] text-xs leading-relaxed mb-4">"القطعة أنيقة للغاية والتوصيل للرياض تم خلال 24 ساعة فقط. شكراً فريق ميرال المميز."</p>
+          <div class="flex items-center justify-between text-xs text-[#71717a]">
+            <span class="font-bold text-[#09090b]">نورة القحطاني</span>
+            <span>منذ أسبوع</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related Products -->
+    <% if (typeof related !== 'undefined' && related && related.length > 0) { %>
+      <div class="pt-12 border-t border-[#ececee]">
+        <h2 class="text-2xl font-bold text-[#09090b] mb-6">منتجات قد تعجبك أيضاً</h2>
+        
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <% related.forEach(function(rel) { %>
+            <div class="card-awesomic p-3.5 group hover:border-[#09090b] transition">
+              <a href="/shop/<%= rel.id %>" class="block aspect-square overflow-hidden rounded-[18px] bg-[#f4f4f5] mb-3">
+                <img src="<%= rel.thumbnail_url %>" alt="<%= rel.name %>" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+              </a>
+              <a href="/shop/<%= rel.id %>" class="font-bold text-[#09090b] hover:underline line-clamp-1 text-xs mb-1">
+                <%= rel.name %>
+              </a>
+              <span class="font-extrabold text-[#09090b] text-xs"><%= rel.sale_price || rel.price %> <span class="currency-sar">ر.س</span></span>
+            </div>
+          <% }); %>
+        </div>
+      </div>
+    <% } %>
+
+  </div>
+</div>
+
