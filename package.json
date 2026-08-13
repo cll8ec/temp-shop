@@ -14,7 +14,7 @@
     "ejs": "^6.0.1",
     "express": "^4.21.2",
     "express-session": "^1.19.0",
-    "lucide-react": "^0.475.0",
+    "lucide-react": "^1.31.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
